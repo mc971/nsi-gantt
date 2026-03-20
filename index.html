@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exercice 4 — Algorithmes d'ordonnancement</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,sans-serif;background:#f8f8f6;color:#1a1a1a;padding:2rem 1.5rem}
+h1{font-size:18px;font-weight:600;margin-bottom:4px}
+.sub{font-size:13px;color:#666;margin-bottom:2rem}
+.grid{display:flex;flex-direction:column;gap:12px}
+.card{background:#fff;border:0.5px solid #ddd;border-radius:8px;padding:1rem 1.25rem}
+.card-title{font-size:14px;font-weight:600;margin-bottom:2px}
+.card-desc{font-size:11px;color:#888;margin-bottom:.75rem}
+a.btn{display:inline-block;padding:5px 16px;background:#fff;border:1px solid #ccc;border-radius:6px;font-size:13px;color:#333;text-decoration:none}
+a.btn:hover{background:#f0f0f0}
+</style>
+</head>
+<body>
+<h1>Exercice 4 — Algorithmes d'ordonnancement</h1>
+<p class="sub">Terminale NSI · Gestion des processus · Cliquez sur un algorithme pour ouvrir le diagramme interactif</p>
+<div class="grid">
+  <div class="card">
+    <div class="card-title">FCFS — First Come First Served</div>
+    <div class="card-desc">Non préemptif · ordre d'arrivée</div>
+    <a class="btn" href="gantt_fcfs.html" target="_blank">Ouvrir le diagramme</a>
+  </div>
+  <div class="card">
+    <div class="card-title">SJF — Shortest Job First</div>
+    <div class="card-desc">Non préemptif · processus prêt le plus court élu à chaque libération du CPU</div>
+    <a class="btn" href="gantt_sjf.html" target="_blank">Ouvrir le diagramme</a>
+  </div>
+  <div class="card">
+    <div class="card-title">SRT — Shortest Remaining Time</div>
+    <div class="card-desc">Préemptif · temps restant le plus court à chaque instant</div>
+    <a class="btn" href="gantt_srt.html" target="_blank">Ouvrir le diagramme</a>
+  </div>
+  <div class="card">
+    <div class="card-title">RR — Round-Robin (quantum = 2)</div>
+    <div class="card-desc">Préemptif · tourniquet · 2 unités max par tour</div>
+    <a class="btn" href="gantt_rr.html" target="_blank">Ouvrir le diagramme</a>
+  </div>
+  <div class="card">
+    <div class="card-title">Priorités statiques</div>
+    <div class="card-desc">Non préemptif · 0 = priorité haute · P3(0) &gt; P4(1) &gt; P2(2) &gt; P1(3) &gt; P5(4)</div>
+    <a class="btn" href="gantt_prio.html" target="_blank">Ouvrir le diagramme</a>
+  </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,sans-serif;font-size:13px;color:#1a1a1a;background:#fff;padding:.75rem 1rem}
+.algo-title{font-size:14px;font-weight:600;margin-bottom:3px}
+.algo-desc{font-size:11px;color:#666;margin-bottom:10px}
+.legend{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.leg{display:flex;align-items:center;gap:4px;font-size:11px;color:#555}
+.leg-dot{width:11px;height:11px;border-radius:2px;flex-shrink:0}
+.gantt-wrap{overflow-x:auto;margin-bottom:8px}
+table.gantt{border-collapse:collapse}
+table.gantt th{font-size:10px;font-weight:400;color:#888;text-align:center;padding:1px 0;min-width:28px;width:28px}
+table.gantt td.cell{width:28px;height:28px;border:0.5px solid #ddd;text-align:center;font-size:10px;font-weight:600;cursor:pointer;user-select:none;transition:filter .1s}
+table.gantt td.cell:hover{filter:brightness(.82)}
+td.cell.ok{outline:2px solid #27AE60;outline-offset:-2px}
+td.cell.wrong{outline:2px solid #E24B4A;outline-offset:-2px}
+.btn-row{display:flex;gap:6px;align-items:center;margin-top:4px}
+button{padding:4px 14px;border:1px solid #ccc;border-radius:6px;cursor:pointer;font-size:12px;background:#fff;color:#333}
+button:hover{background:#f4f4f4}
+.score{font-size:11px;color:#555}
+</style>
+</head>
+<body>
+<div class="algo-title">FCFS — First Come First Served</div>
+<div class="algo-desc">Non préemptif &middot; ordre d'arrivée</div>
+<div class="legend"><div class="leg"><div class="leg-dot" style="background:#B5D4F4;border:1px solid #0C447C"></div><span>P1</span></div><div class="leg"><div class="leg-dot" style="background:#C0DD97;border:1px solid #27500A"></div><span>P2</span></div><div class="leg"><div class="leg-dot" style="background:#FAC775;border:1px solid #633806"></div><span>P3</span></div><div class="leg"><div class="leg-dot" style="background:#F5C4B3;border:1px solid #712B13"></div><span>P4</span></div><div class="leg"><div class="leg-dot" style="background:#CECBF6;border:1px solid #26215C"></div><span>P5</span></div></div>
+<div class="gantt-wrap">
+<table class="gantt">
+<thead><tr><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th><th>10</th><th>11</th><th>12</th><th>13</th><th>14</th><th>15</th><th>16</th><th>17</th><th>18</th><th>19</th><th>20</th></tr></thead>
+<tbody><tr><td class="cell" id="c0" onclick="clickCell(0)"></td><td class="cell" id="c1" onclick="clickCell(1)"></td><td class="cell" id="c2" onclick="clickCell(2)"></td><td class="cell" id="c3" onclick="clickCell(3)"></td><td class="cell" id="c4" onclick="clickCell(4)"></td><td class="cell" id="c5" onclick="clickCell(5)"></td><td class="cell" id="c6" onclick="clickCell(6)"></td><td class="cell" id="c7" onclick="clickCell(7)"></td><td class="cell" id="c8" onclick="clickCell(8)"></td><td class="cell" id="c9" onclick="clickCell(9)"></td><td class="cell" id="c10" onclick="clickCell(10)"></td><td class="cell" id="c11" onclick="clickCell(11)"></td><td class="cell" id="c12" onclick="clickCell(12)"></td><td class="cell" id="c13" onclick="clickCell(13)"></td><td class="cell" id="c14" onclick="clickCell(14)"></td><td class="cell" id="c15" onclick="clickCell(15)"></td><td class="cell" id="c16" onclick="clickCell(16)"></td><td class="cell" id="c17" onclick="clickCell(17)"></td><td class="cell" id="c18" onclick="clickCell(18)"></td><td class="cell" id="c19" onclick="clickCell(19)"></td><td></td></tr></tbody>
+</table>
+</div>
+<div class="btn-row">
+<button onclick="verifier()">Vérifier</button>
+<button onclick="effacer()">Effacer</button>
+<span class="score" id="score"></span>
+</div>
+<script>
+const CORR=["P1", "P1", "P1", "P2", "P2", "P2", "P2", "P2", "P2", "P3", "P3", "P3", "P3", "P4", "P4", "P4", "P4", "P4", "P5", "P5"];
+const COL={"P1": ["#B5D4F4", "#0C447C"], "P2": ["#C0DD97", "#27500A"], "P3": ["#FAC775", "#633806"], "P4": ["#F5C4B3", "#712B13"], "P5": ["#CECBF6", "#26215C"]};
+const CYCLE=["", "P1", "P2", "P3", "P4", "P5"];
+const T=20;
+const grid=Array(T).fill("");
+function applyCell(t){
+  const pid=grid[t];
+  const td=document.getElementById("c"+t);
+  td.textContent=pid;
+  td.style.background=pid?COL[pid][0]:"#f5f5f5";
+  td.style.color=pid?COL[pid][1]:"transparent";
+}
+function clickCell(t){
+  const idx=CYCLE.indexOf(grid[t]);
+  grid[t]=CYCLE[(idx+1)%CYCLE.length];
+  const td=document.getElementById("c"+t);
+  td.classList.remove("ok","wrong");
+  applyCell(t);
+  document.getElementById("score").textContent="";
+}
+function verifier(){
+  let ok=0,total=CORR.filter(x=>x!=="").length;
+  for(let t=0;t<T;t++){
+    const td=document.getElementById("c"+t);
+    if(grid[t]===CORR[t]){td.classList.add("ok");td.classList.remove("wrong");if(grid[t]!=="")ok++;}
+    else{td.classList.add("wrong");td.classList.remove("ok");}
+  }
+  document.getElementById("score").textContent=ok+"/"+total;
+}
+function effacer(){
+  for(let t=0;t<T;t++){grid[t]="";document.getElementById("c"+t).classList.remove("ok","wrong");applyCell(t);}
+  document.getElementById("score").textContent="";
+}
+for(let t=0;t<T;t++)applyCell(t);
+</script>
+</body>
+</html>
